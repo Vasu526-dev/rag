@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance Agentic RAG Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">GROQ · LANGCHAIN · FAISS</div>
+      <h1>Insurance AI Assistant</h1>
+      <p>Upload policy PDFs, then ask questions grounded in your documents.</p>
+    </header>
+
+    <section class="panel upload-panel">
+      <div>
+        <div class="section-kicker">KNOWLEDGE BASE</div>
+        <h2>Upload policy documents</h2>
+        <p class="muted">PDF only · Maximum 20 MB per file · Uploading rebuilds the index.</p>
+      </div>
+      <div class="upload-row">
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf">
+        <button id="uploadButton" type="button">Upload & Index</button>
+      </div>
+      <div id="uploadStatus" class="status" role="status"></div>
+    </section>
+
+    <section class="panel chat-panel">
+      <div class="chat-heading">
+        <div>
+          <div class="section-kicker">AGENTIC RAG CHAT</div>
+          <h2>Ask your policy assistant</h2>
+        </div>
+        <span class="live-dot">Ready</span>
+      </div>
+      <div class="suggestions">
+        <button class="suggestion" data-question="What is the hospitalization coverage and room rent limit?">Hospitalization coverage</button>
+        <button class="suggestion" data-question="What documents are required for a claim?">Claim documents</button>
+        <button class="suggestion" data-question="Compare the uploaded insurance policies.">Compare policies</button>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="welcome">
+          <div class="welcome-icon">✦</div>
+          <strong>Your document assistant is ready.</strong>
+          <span>Upload one or more insurance PDFs to begin.</span>
+        </div>
+      </div>
+      <form id="chatForm" class="composer">
+        <input id="question" type="text" placeholder="Ask something about your uploaded policies..." autocomplete="off" required>
+        <button id="sendButton" type="submit">Send <span>↗</span></button>
+      </form>
+      <p class="footnote">Answers are generated from uploaded documents and may be incomplete. Verify important decisions against the original policy.</p>
+    </section>
+    <footer>Learning project · Do not use dummy policy documents for real insurance decisions.</footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
